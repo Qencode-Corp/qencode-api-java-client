@@ -119,7 +119,7 @@ public class QencodeApiClient {
         HttpHeaders headers = new HttpHeaders();
         //headers.add("Accept", "application/json");
         headers.add("Content-Type", "application/x-www-form-urlencoded");
-        headers.add("User-Agent", "Qencode Java API SDK 1.0");
+        headers.add("User-Agent", "Qencode Java API SDK 1.2.0");
         return headers;
     }
 
