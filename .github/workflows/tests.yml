@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Build and test the source with each JDK.
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [8, 11, 17, 21, 25]
+    name: Build and test on Java ${{ matrix.java }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: mvn -B test -Dgpg.skip
+
+  # The published jar is built with Java 8 and used on newer versions. Do the same here.
+  built-with-java-8:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [11, 17, 21, 25]
+    name: Built with Java 8, run on Java ${{ matrix.java }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            ${{ matrix.java }}
+          cache: maven
+      - name: Compile with Java 8
+        run: JAVA_HOME="$JAVA_HOME_8_X64" mvn -B test-compile -Dgpg.skip
+      - name: Run the tests on Java ${{ matrix.java }}
+        run: |
+          java -version
+          mvn -B surefire:test
