@@ -209,7 +209,7 @@ public class TranscodingTask {
         this.api = client;
         this.taskToken = taskToken2;
         this.statusUrl = statusUrl;
-        this.uploadUrl = statusUrl;
+        this.uploadUrl = uploadUrl;
 	}
 	/**
      * Starts transcoding job using specified transcoding profile or list of profiles

@@ -22,8 +22,6 @@ import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.Map;
 
-import static jdk.nashorn.internal.objects.NativeString.substring;
-
 public class QencodeApiClient {
 
     public static final String API_URL = "https://api.qencode.com/v1";
@@ -121,7 +119,7 @@ public class QencodeApiClient {
         HttpHeaders headers = new HttpHeaders();
         //headers.add("Accept", "application/json");
         headers.add("Content-Type", "application/x-www-form-urlencoded");
-        headers.add("User-Agent", "Qencode Java API SDK 1.0");
+        headers.add("User-Agent", "Qencode Java API SDK 1.2.0");
         return headers;
     }
 
@@ -246,7 +244,7 @@ public class QencodeApiClient {
         while ((st < len) && (val[len - 1] <= c)) {
             len--;
         }
-        return ((st > 0) || (len < s.length())) ? substring(st, len) : s;
+        return ((st > 0) || (len < s.length())) ? s.substring(st, len) : s;
     }
 
     /**

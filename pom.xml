@@ -4,7 +4,7 @@
     <artifactId>qencode-java-api-client</artifactId>
     <packaging>jar</packaging>
     <name>Qencode Java API Client Library</name>
-    <version>1.1.1</version>
+    <version>1.2.0</version>
     <description>An API client library for interacting with Qencode</description>
     <url>https://github.com/qencode-dev/qencode-api-java-client</url>
     <build>
@@ -22,7 +22,10 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>2.19.1</version>
 				<configuration>
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <excludes>
+                        <!-- Calls the real API and starts jobs. To run it: mvn test -Dtest=QencodeClientTest -->
+                        <exclude>**/QencodeClientTest.java</exclude>
+                    </excludes>
                 </configuration>
 			</plugin>
             <plugin>
@@ -109,8 +112,8 @@
     </parent>
     <licenses>
         <license>
-            <name>The Apache Software License, Version 2.0</name>
-            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -135,12 +138,19 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
-            <version>4.1.0.RELEASE</version>
+            <version>${spring.version}</version>
         </dependency>
         <dependency>
             <groupId>com.googlecode.json-simple</groupId>
             <artifactId>json-simple</artifactId>
             <version>1.1.1</version>
+            <exclusions>
+                <!-- json-simple lists junit as a runtime dependency by mistake -->
+                <exclusion>
+                    <groupId>junit</groupId>
+                    <artifactId>junit</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.codehaus.jackson</groupId>
@@ -150,11 +160,13 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.1</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
     <properties>
+        <!-- 5.3.x is the last Spring line that runs on Java 8. Projects on Java 17 or later can use 7.0.x. -->
+        <spring.version>5.3.39</spring.version>
         <additionalparam>-Xdoclint:none</additionalparam>
     </properties>
     <profiles>
