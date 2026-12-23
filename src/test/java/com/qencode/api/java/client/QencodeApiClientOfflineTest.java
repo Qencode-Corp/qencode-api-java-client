@@ -56,7 +56,7 @@ public class QencodeApiClientOfflineTest {
         assertEquals("POST", request.method);
         assertEquals("/v1/access_token", request.path);
         assertEquals("test-key", request.form.get("api_key"));
-        assertEquals("Qencode Java API SDK 1.0", request.userAgent);
+        assertEquals("Qencode Java API SDK 1.2.0", request.userAgent);
         assertTrue(request.contentType, request.contentType.startsWith("application/x-www-form-urlencoded"));
     }
 
